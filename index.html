@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>365 Saving Challenge</title>
+
+<style>
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17251d;background:#f4f7f5;--green:#176b45;--mint:#e8f5ec;--muted:#728078;--line:#e5ece7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#e2f2e8 0,transparent 30%),#f4f7f5}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#103f2b 0%,#176b45 55%,#239760 100%);color:white;padding:30px 18px 42px;border-radius:0 0 30px 30px}
+header:after{content:"₹";position:absolute;right:20px;top:-28px;font-size:150px;font-weight:900;color:#ffffff12;transform:rotate(12deg)}
+.wrap{max-width:760px;margin:auto;padding:0 14px;position:relative;z-index:1}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;opacity:.75}
+h1{font-size:28px;line-height:1.12;margin:9px 0 7px;letter-spacing:-.7px}.subtitle{font-size:13px;opacity:.88}
+main{margin:-18px auto 0;max-width:760px;padding:0 14px;position:relative;z-index:2}
+.panel{background:#fff;border:1px solid #e8eee9;border-radius:22px;padding:19px;box-shadow:0 12px 35px #153e2610}
+.livebar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:16px}
+.livebar>div{background:#f2f8f3;border:1px solid #e6f0e8;border-radius:12px;padding:9px 7px;min-width:0}
+.live-label{display:block;font-size:8px;font-weight:800;letter-spacing:.6px;color:#748078}
+.livebar strong{display:block;font-size:11px;color:#1c5134;margin-top:5px;white-space:nowrap}
+.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px;text-align:center;color:#7b887f;font-size:9px;font-weight:800}
+.weekdays span{padding:3px 0}
+.amount{font-size:37px;letter-spacing:-1px;font-weight:850;color:#176b45;margin:5px 0 10px}
+.progressline{display:flex;justify-content:space-between;font-size:12px;color:#68766d;margin:14px 0 8px}.progressline b{color:#176b45}
+.track{height:10px;background:#edf2ee;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#1b784d,#48b77b);border-radius:20px;transition:width .25s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat{background:linear-gradient(145deg,#f6faf7,#eef6f0);border:1px solid #e7f0e9;border-radius:15px;padding:12px}
+.stat small{color:#718078;font-size:9px;font-weight:800;letter-spacing:1px}.stat strong{display:block;font-size:19px;margin-top:5px;color:#1b3425}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 2px 12px}
+h2{font-size:17px;margin:0;letter-spacing:-.2px}.hint{font-size:10px;color:#718078;text-align:right}
+.month{background:#fff;border:1px solid #e5ece7;border-radius:20px;padding:15px;margin-bottom:12px;box-shadow:0 7px 22px #163b2409}
+.month-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.month h3{font-size:17px;margin:0;color:#244332;display:flex;align-items:center;gap:8px}
+.month h3:before{content:"";width:4px;height:19px;background:#39a56a;border-radius:5px}
+.month-progress{font-size:10px;font-weight:800;color:#24744a;background:#eaf6ed;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.month-nav button{border:1px solid #dce9df;background:#f6faf7;color:#24613e;border-radius:12px;width:42px;height:38px;font-size:20px;font-weight:800}
+.month-nav button:disabled{opacity:.35}
+.month-nav .month-count{font-size:11px;color:#78857c;font-weight:750}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.day{position:relative;border:1px solid #e6ece7;background:#fbfdfb;border-radius:12px;min-height:68px;padding:7px 2px 5px;text-align:center;color:#1b2a20;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.day:active{transform:scale(.95)}.day:disabled{cursor:default;opacity:1}
+.day .status{font-size:8px;font-weight:850;letter-spacing:.1px;min-height:12px;color:#87928b}
+.day .num{font-size:15px;font-weight:850;line-height:1.2}.day .money{font-size:10px;color:#758078;margin-top:5px;font-weight:750}
+.day.today{outline:2px solid #238b55;outline-offset:1px}
+.day.today:after{content:"TODAY";position:absolute;top:-6px;right:2px;background:#176b45;color:white;font-size:6px;font-weight:900;padding:2px 4px;border-radius:5px}
+.day.empty{border:0;background:transparent;min-height:1px;cursor:default}
+.day.saved{background:linear-gradient(145deg,#e9f8ee,#dcf2e4);border-color:#7ac393;color:#12643a}
+.day.saved .status,.day.saved .money{color:#167544}
+.day.missed{background:linear-gradient(145deg,#fff3f1,#ffe9e6);border-color:#e7aaa3;color:#a43d37}
+.day.missed .status,.day.missed .money{color:#a43d37}
+#testPanel{border:1px solid #dcebe0!important;box-shadow:0 6px 20px #153e2608}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
+button.action{border:1px solid #dce8df;border-radius:12px;padding:11px 14px;font-weight:750;background:#fff;color:#31533e;box-shadow:0 3px 10px #143e2408}
+button.action:active{transform:scale(.98)}
+button.reset{background:#fff5f4;border-color:#f2d9d6;color:#a43d37}
+.note{font-size:11px;line-height:1.6;color:#6e7b73;background:#edf4ef;border:1px solid #e1ebe3;border-radius:13px;padding:12px;margin:12px 2px 22px}
+.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:#68766d;margin:0 2px 12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+footer{text-align:center;color:#87928b;font-size:10px;padding:4px 0 24px}
+@media(max-width:380px){h1{font-size:25px}.days{gap:5px}.day{min-height:62px;border-radius:10px}.day .money{font-size:9px}.day .status{font-size:7px}.day .num{font-size:14px}}
+
+#calendar{margin:0;padding:0}
+.month-nav{margin-bottom:8px}
+</style>
+
+</head>
+<body>
+<header><div class="wrap">
+ <div class="eyebrow">Your 365-day money habit</div>
+ <h1>365 Saving Challenge</h1>
+ <div class="subtitle">Ulta Saving • Pehle din ₹365, aakhri din ₹1</div>
+</div></header>
+<main>
+<section class="panel" aria-live="polite">
+ <div class="livebar">
+  <div><span class="live-label">TODAY'S DATE</span><strong id="todayDate">--</strong></div>
+  <div><span class="live-label">CURRENT TIME</span><strong id="currentTime">--:--:--</strong></div>
+  <div><span class="live-label">NEXT DEADLINE</span><strong id="countdown">--:--:--</strong></div>
+ </div>
+ <div class="eyebrow" style="color:#6c7a70">Ab tak jama hua</div>
+ <div class="amount" id="saved">₹0</div>
+ <div class="progressline"><span id="count">0 / 365 din complete</span><b id="percent">0%</b></div>
+ <div class="track"><div class="fill" id="fill"></div></div>
+ <div class="stats">
+  <div class="stat"><small>BAAKI TARGET</small><strong id="remaining">₹66,795</strong></div>
+  <div class="stat"><small>TOTAL TARGET</small><strong>₹66,795</strong></div>
+ </div>
+</section>
+<div class="toolbar"><h2>Your Saving Calendar</h2><span class="hint">Month badlein • Din par tap karein</span></div>
+<div class="legend">
+ <span><i class="dot" style="background:#61b77e"></i>Saved</span>
+ <span><i class="dot" style="background:#e5a09a"></i>Not Saved</span>
+ <span><i class="dot" style="background:#e1e9e2"></i>Pending</span>
+</div>
+
+<section class="panel" style="margin:12px 0;padding:14px" id="testPanel">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <div><strong style="font-size:14px">Test Mode</strong><div style="font-size:11px;color:#68766d;margin-top:3px">Midnight / Not Saved feature ko test karein</div></div>
+  <button class="action" id="testToggle" type="button" onclick="toggleTestMode()">Test Mode: OFF</button>
+ </div>
+ <div id="testControls" style="display:none;margin-top:12px">
+  <div style="font-size:12px;color:#68766d;margin-bottom:8px">Simulated date: <strong id="simDate"></strong></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="action" type="button" onclick="moveTestDate(-1)">← Previous day</button>
+   <button class="action" type="button" onclick="moveTestDate(1)">Next day →</button>
+   <button class="action reset" type="button" onclick="resetTestDate()">Reset test date</button>
+  </div>
+  <p style="font-size:11px;color:#68766d;line-height:1.45;margin:9px 0 0">Test Mode mein date ko aage badhakar dekhein: jis din tick nahi kiya, woh agle din NOT SAVED ho jayega. Test Mode band karne par asli phone ki date use hogi. Test Mode aapki saved ticks ko delete nahi karta.</p>
+ </div>
+</section>
+
+<div class="month-nav">
+ <button type="button" id="prevMonth" aria-label="Previous month" onclick="changeMonth(-1)">‹</button>
+ <span class="month-count" id="monthCount">MONTH 1 OF 12</span>
+ <button type="button" id="nextMonth" aria-label="Next month" onclick="changeMonth(1)">›</button>
+</div>
+<div id="calendar"></div>
+<div class="actions">
+ <button class="action" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Upar jaayein</button>
+ <button class="action reset" onclick="resetProgress()">Reset progress</button>
+</div>
+<p class="note">Rule: Sirf aaj ki date ka box tick hoga. 1 January 2027 se saving shuru hogi. Har din raat 12 baje tak tick karein; tick na kiya ho to agle din “NOT SAVED” dikhega. Progress isi browser aur isi phone mein save hoti hai. Browser data clear karne par progress mit sakti hai.</p>
+<footer>365 Saving Challenge • 2027</footer>
+</main>
+<script>
+'use strict';
+const YEAR=2027, GOAL=66795, STORAGE_KEY='ulta-saving-challenge-2027-v1';
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const checked=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'));
+let testMode=false;
+let simulatedDate=new Date();
+function effectiveToday(){return testMode?new Date(simulatedDate.getFullYear(),simulatedDate.getMonth(),simulatedDate.getDate()):new Date();}
+const start=new Date(YEAR,0,1);
+function rupees(n){return '₹'+n.toLocaleString('en-IN')}
+function dateForDay(day){return new Date(YEAR,0,day)}
+function stateForDay(day){
+  const today=effectiveToday();
+  const target=dateForDay(day);
+  const todayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  const startDay=new Date(YEAR,0,1);
+  if(target<startDay) return 'pending';
+  if(target<todayStart) return checked.has(day) ? 'saved' : 'missed';
+  if(target.getTime()===todayStart.getTime() && checked.has(day)) return 'saved';
+  return 'pending';
+}
+function canTickDay(day){
+  const today=effectiveToday();
+  const todayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  return dateForDay(day).getTime()===todayStart.getTime();
+}
+let visibleMonth=0;
+function changeMonth(delta){
+ visibleMonth=Math.max(0,Math.min(11,visibleMonth+delta));
+ buildCalendar();
+}
+function buildCalendar(){
+ const root=document.getElementById('calendar');root.innerHTML='';
+ const m=visibleMonth;
+ const section=document.createElement('section');section.className='month';
+ const head=document.createElement('div');head.className='month-head';
+ const heading=document.createElement('h3');heading.textContent=monthNames[m]+' '+YEAR;
+ let firstDay=1;
+ for(let i=0;i<m;i++) firstDay+=new Date(YEAR,i+1,0).getDate();
+ const daysInMonth=new Date(YEAR,m+1,0).getDate();
+ let monthSaved=0,monthDone=0;
+ for(let d=1;d<=daysInMonth;d++){
+  const globalDay=firstDay+d-1;
+  if(checked.has(globalDay)){monthSaved++;monthDone++;}
+  else if(stateForDay(globalDay)==='missed')monthDone++;
+ }
+ const progress=document.createElement('span');progress.className='month-progress';
+ progress.textContent=monthSaved+' / '+daysInMonth+' saved';
+ head.append(heading,progress);section.appendChild(head);
+ const weekdays=document.createElement('div');weekdays.className='weekdays';
+ ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(w=>{const s=document.createElement('span');s.textContent=w;weekdays.appendChild(s);});
+ section.appendChild(weekdays);
+ const grid=document.createElement('div');grid.className='days';
+ const offset=new Date(YEAR,m,1).getDay();
+ for(let blank=0;blank<offset;blank++){
+  const spacer=document.createElement('div');spacer.className='day empty';grid.appendChild(spacer);
+ }
+ const today=effectiveToday();
+ const todayKey=new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
+ for(let d=1;d<=daysInMonth;d++){
+  const currentDay=firstDay+d-1;
+  const state=stateForDay(currentDay), amount=366-currentDay;
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='day '+state;
+  const thisDate=new Date(YEAR,m,d);
+  if(thisDate.getTime()===todayKey)btn.classList.add('today');
+  const status=state==='saved'?'✓ DONE':state==='missed'?'✕ MISSED':'PENDING';
+  btn.innerHTML='<div class="status">'+status+'</div><div class="num">'+d+'</div><div class="money">'+rupees(amount)+'</div>';
+  btn.setAttribute('aria-label',monthNames[m]+' '+d+', '+status+', '+rupees(amount));
+  if(!canTickDay(currentDay)) btn.disabled=true;
+  else btn.addEventListener('click',()=>{
+    if(checked.has(currentDay)) checked.delete(currentDay); else checked.add(currentDay);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify([...checked]));
+    buildCalendar();
+  });
+  grid.appendChild(btn);
+ }
+ section.appendChild(grid);root.appendChild(section);
+ document.getElementById('monthCount').textContent='MONTH '+(m+1)+' OF 12';
+ document.getElementById('prevMonth').disabled=m===0;
+ document.getElementById('nextMonth').disabled=m===11;
+ updateSummary();
+}
+function updateSummary(){
+ let saved=0;checked.forEach(day=>saved+=366-day);
+ const pct=Math.round(checked.size/365*100);
+ document.getElementById('saved').textContent=rupees(saved);
+ document.getElementById('remaining').textContent=rupees(GOAL-saved);
+ document.getElementById('count').textContent=checked.size+' / 365 din complete';
+ document.getElementById('percent').textContent=pct+'%';
+ document.getElementById('fill').style.width=pct+'%';
+}
+function resetProgress(){
+ if(confirm('Kya aap saari saving ticks reset karna chahte hain?')){
+  checked.clear();localStorage.removeItem(STORAGE_KEY);buildCalendar();
+ }
+}
+function toggleTestMode(){
+ testMode=!testMode;
+ if(testMode){
+  simulatedDate=new Date(YEAR,0,1);
+  document.getElementById('testControls').style.display='block';
+  document.getElementById('testToggle').textContent='Test Mode: ON';
+ }else{
+  document.getElementById('testControls').style.display='none';
+  document.getElementById('testToggle').textContent='Test Mode: OFF';
+ }
+ updateTestDate();buildCalendar();
+}
+function moveTestDate(delta){
+ if(!testMode)return;
+ simulatedDate.setDate(simulatedDate.getDate()+delta);
+ updateTestDate();buildCalendar();
+}
+function resetTestDate(){simulatedDate=new Date();updateTestDate();buildCalendar();}
+function updateTestDate(){
+ const el=document.getElementById('simDate');
+ if(el)el.textContent=effectiveToday().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+}
+function updateClock(){
+ const now=new Date();
+ const dateEl=document.getElementById('todayDate');
+ const timeEl=document.getElementById('currentTime');
+ const countdownEl=document.getElementById('countdown');
+ if(dateEl)dateEl.textContent=now.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+ if(timeEl)timeEl.textContent=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+ const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+ let seconds=Math.max(0,Math.floor((midnight-now)/1000));
+ const hh=String(Math.floor(seconds/3600)).padStart(2,'0');
+ const mm=String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+ const ss=String(seconds%60).padStart(2,'0');
+ if(countdownEl)countdownEl.textContent=hh+':'+mm+':'+ss;
+}
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){buildCalendar();updateClock();}});
+buildCalendar();updateClock();setInterval(updateClock,1000);
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body></html>
